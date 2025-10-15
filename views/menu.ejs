@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - <%= restaurant.name %></title>
+</head>
+<body>
+  <%- include('./partials/nav') %>
+
+  <h1>Full Menu for <%= restaurant.name %></h1>
+
+  <% const categories = ['mains', 'desserts', 'sides']; %>
+
+  <% categories.forEach(category => { %>
+    <h2>
+      <% if (category === 'mains') { %>Mains<% } %>
+      <% if (category === 'desserts') { %>Desserts<% } %>
+      <% if (category === 'sides') { %>Sides<% } %>
+    </h2>
+
+    <ul>
+      <% restaurant.menu.forEach(item => { %>
+        <% if (item.category === category) { %>
+          <li>
+            <h3><%= item.name %></h3>
+            <p>Price: $<%= item.price.toFixed(2) %></p>
+            <p>Rating: <%= item.rating %>/5</p>
+            <p>Details: <%= item.details %></p>
+          </li>
+        <% } %>
+      <% }) %>
+    </ul>
+  <% }) %>
+</body>
+</html>
